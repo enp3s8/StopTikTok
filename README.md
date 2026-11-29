@@ -13,7 +13,7 @@
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone https://github.com/bt0ct0zy/StopTikTok.git
+   git clone https://github.com/enp3s8/StopTikTok.git
    ```
 2. Откройте страницу расширений в браузере (`chrome://extensions`, `brave://extensions`, `edge://extensions` или `browser://extensions`).
 3. Включите **Режим разработчика** (*Developer mode*).
