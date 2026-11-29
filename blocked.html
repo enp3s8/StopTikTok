@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok заблокирован</title>
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9.5"></circle>
+        <line x1="5.3" y1="5.3" x2="18.7" y2="18.7"></line>
+      </svg>
+    </div>
+
+    <h1>TikTok заблокирован</h1>
+    <p class="message" id="quote">
+      Доступ закрыт. Закройте вкладку и вернитесь к своим делам.
+    </p>
+
+    <div class="actions">
+      <button id="close-tab-btn" class="btn btn-primary">Закрыть вкладку</button>
+      <button id="go-back-btn" class="btn btn-secondary">Назад</button>
+    </div>
+
+    <div class="meta">
+      <span>Сегодня: <strong id="today-count">1</strong></span>
+      <span class="sep">·</span>
+      <span>Всего: <strong id="blocked-count">1</strong></span>
+    </div>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

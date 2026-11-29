@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "StopTikTok",
+  "version": "1.0.0",
+  "description": "Блокировщик TikTok на уровне сетевых правил. Без телеметрии, со строгим режимом самоконтроля.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.tiktok.com/*",
+    "*://tiktok.com/*",
+    "*://*.tiktokv.com/*",
+    "*://*.tiktokcdn.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tiktok_main",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "tiktok_extra",
+        "enabled": false,
+        "path": "rules_extra.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "StopTikTok",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.tiktok.com/*",
+        "*://tiktok.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.css",
+        "blocked.js",
+        "icons/icon128.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>StopTikTok</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="panel">
+    <button
+      type="button"
+      class="breaker active"
+      id="master-breaker"
+      aria-pressed="true"
+    >
+      <div class="breaker-top">
+        <span class="breaker-brand">STOPTIKTOK</span>
+        <span class="breaker-tag" id="breaker-tag">ВКЛ</span>
+      </div>
+      <div class="breaker-state" id="status-label">ЗАЩИТА АКТИВНА</div>
+    </button>
+
+    <section class="readout" aria-label="Статистика">
+      <div class="readout-cell">
+        <span class="readout-label">СЕГОДНЯ</span>
+        <span class="readout-value" id="today-count">0</span>
+      </div>
+      <div class="readout-cell">
+        <span class="readout-label">ВСЕГО</span>
+        <span class="readout-value" id="total-count">0</span>
+      </div>
+    </section>
+
+    <section class="module" aria-label="Параметры">
+      <div class="module-bar">ПАРАМЕТРЫ</div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-name">Короткие ссылки и видео</span>
+        </div>
+        <div class="seg" role="group" aria-label="Блокировать короткие ссылки и видео">
+          <button type="button" class="seg-btn" id="media-on" aria-pressed="false">ВКЛ</button>
+          <button type="button" class="seg-btn active" id="media-off" aria-pressed="true">ВЫКЛ</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-info">
+          <span class="control-name">Строгий режим</span>
+          <span class="control-meta">Фраза при отключении</span>
+        </div>
+        <div class="seg" role="group" aria-label="Строгий режим">
+          <button type="button" class="seg-btn" id="strict-on" aria-pressed="false">ВКЛ</button>
+          <button type="button" class="seg-btn active" id="strict-off" aria-pressed="true">ВЫКЛ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="strict-module hidden" id="strict-box">
+      <div class="strict-header">ПОДТВЕРЖДЕНИЕ // ВВЕДИТЕ ВРУЧНУЮ</div>
+      <div class="strict-body">
+        <div class="strict-phrase" id="target-phrase">я трачу время зря</div>
+        <input type="text" id="strict-input" placeholder="введите фразу..." autocomplete="off" />
+        <div class="strict-error hidden" id="error-hint">ОШИБКА: ФРАЗА НЕ СОВПАДАЕТ</div>
+        <div class="strict-actions">
+          <button type="button" id="strict-cancel" class="act-btn act-cancel">ОТМЕНА</button>
+          <button type="button" id="strict-confirm" class="act-btn act-confirm">ПОДТВЕРДИТЬ</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="status-bar">
+      <span class="version">v1.0.0</span>
+      <button type="button" id="reset-btn" class="reset-btn">СБРОС</button>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

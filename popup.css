@@ -1,0 +1,370 @@
+:root {
+  --bg: #050505;
+  --surface: #0A0A0A;
+  --line: #222222;
+  --fg: #F4F4F5;
+  --light: #EAEAEA;
+  --light-hover: #DCDCDC;
+  --ink: #09090B;
+  --muted: #71717A;
+  --dim: #52525B;
+  --danger: #EF4444;
+  --mono: "JetBrains Mono", "Geist Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 304px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--bg);
+}
+
+/* 1. Inverted Accent Master Breaker */
+.breaker {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 13px;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--muted);
+  outline: none;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.breaker.paused {
+  background: var(--bg);
+  border: 1px dashed #38383C;
+}
+
+.breaker.paused:hover {
+  border-color: #5A5A60;
+  color: #A1A1AA;
+}
+
+.breaker.active {
+  background: var(--light);
+  color: var(--ink);
+  border: 1px solid var(--light);
+  border-bottom-color: var(--ink);
+}
+
+.breaker.active:hover {
+  background: var(--light-hover);
+  border-color: var(--light-hover);
+  border-bottom-color: var(--ink);
+}
+
+.breaker-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.breaker-tag {
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1px solid currentColor;
+}
+
+.breaker.active .breaker-tag {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.breaker-state {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* 2. Digital Readout Board */
+.readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.readout-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.readout-cell + .readout-cell {
+  border-left: 1px solid var(--line);
+}
+
+.readout-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.readout-value {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. Modular Parameters Grid */
+.module {
+  display: flex;
+  flex-direction: column;
+}
+
+.module-bar {
+  padding: 6px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.control-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.control-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.control-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Segmented State Switches [ ВКЛ | ВЫКЛ ] */
+.seg {
+  display: inline-flex;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.seg-btn {
+  min-width: 40px;
+  height: 24px;
+  padding: 0 7px;
+  border: none;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--line);
+}
+
+.seg-btn:hover:not(.active) {
+  color: #A1A1AA;
+  background: #111113;
+}
+
+.seg-btn.active {
+  background: var(--light);
+  color: var(--ink);
+}
+
+/* Strict Confirmation Module */
+.strict-module {
+  border-bottom: 1px solid var(--line);
+  background: #080809;
+}
+
+.hidden {
+  display: none;
+}
+
+.strict-header {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--light);
+}
+
+.strict-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.strict-phrase {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--fg);
+  user-select: none;
+}
+
+#strict-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #333336;
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  outline: none;
+}
+
+#strict-input:focus {
+  border-color: var(--light);
+}
+
+#strict-input.error {
+  border-color: var(--danger);
+}
+
+.strict-error {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--danger);
+}
+
+.strict-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.act-btn {
+  height: 28px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.act-cancel {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.act-cancel:hover {
+  border-color: #444448;
+  color: var(--fg);
+}
+
+.act-confirm {
+  background: var(--light);
+  border: 1px solid var(--light);
+  color: var(--ink);
+}
+
+.act-confirm:hover {
+  background: var(--light-hover);
+  border-color: var(--light-hover);
+}
+
+/* 4. Technical Status Bar Footer */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--surface);
+  font-family: var(--mono);
+}
+
+.version {
+  font-size: 10.5px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.reset-btn {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.reset-btn:hover {
+  color: var(--danger);
+}
